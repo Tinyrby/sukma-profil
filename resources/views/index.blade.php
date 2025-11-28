@@ -258,21 +258,22 @@
   <header id="header" class="header d-flex align-items-center sticky-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
-      <a href="index.html" class="logo d-flex align-items-center me-auto">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.png" alt=""> -->
-        <h1 class="sitename">SideS</h1>
-      </a>
+      <div class="logo">
+          <!-- <img src="assets/img/logo.png" alt=""> -->
+         <h1 class="sitename">SideS</h1>
+      </div>
+
 
       <nav id="navmenu" class="navmenu">
         <ul>
           <li><a href="#hero" class="">Beranda</a></li>
-           <li><a href="#berita">Berita</a></li>
-           <li><a href="#Statistik">Data & Statistik</a></li>
-          <li><a href="#sambutan-kepala-desa">Profil Desa</a></li>
-          <li><a href="#struktur-organisasi">Struktur</a></li>
-          <li><a href="#peta-lokasi">Lokasi</a></li>
+           <li><a href="#">Berita</a></li>
+           <li><a href="#">Data & Statistik</a></li>
+          <li><a href="#">Profil Desa</a></li>
+          <li><a href="#">Struktur</a></li>
+          <li><a href="#">Lokasi</a></li>
           <li><a href="">Login</a></li>
+          
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
