@@ -2178,3 +2178,155 @@ section,
 .scrolled #header {
   background-color: #DFFF8F !important; /* Pertahankan warna yang sama atau sedikit ubah di sini */
 }
+
+  
+    body {
+      background-color: #f6fafd;
+      font-family: "Roboto", sans-serif;
+    }
+
+    /* --- MULAI KODE CSS 3D SLIDER --- */
+    .section-title {
+      text-align: center;
+      padding-bottom: 30px;
+      margin-top: 50px;
+    }
+    .section-title h2 {
+      font-size: 32px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #124265;
+    }
+    .section-title p {
+      color: #444;
+    }
+
+    .news-3d-swiper {
+      width: 100%;
+      padding-top: 50px;
+      padding-bottom: 50px;
+    }
+
+    /* Ukuran Slide Desktop */
+    .news-3d-swiper .swiper-slide {
+      background-position: center;
+      background-size: cover;
+      width: 320px; 
+      height: auto;
+    }
+
+    /* Responsif HP */
+    @media (max-width: 576px) {
+      .news-3d-swiper .swiper-slide {
+        width: 280px; 
+      }
+    }
+
+    .news-card-3d {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-image-wrapper {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .news-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    /* Efek Zoom Gambar saat Aktif */
+    .swiper-slide-active .news-image {
+      transform: scale(1.1);
+    }
+
+    .news-category {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #2487ce; /* Warna Aksen */
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .news-content {
+      padding: 25px;
+      text-align: center;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .news-date {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .news-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #124265;
+      margin-bottom: 15px;
+      line-height: 1.4;
+      /* Membatasi 2 baris */
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .news-excerpt {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .read-more-btn {
+      margin-top: auto;
+      padding: 8px 25px;
+      border: 2px solid #2487ce;
+      color: #2487ce;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .read-more-btn:hover {
+      background: #2487ce;
+      color: #fff;
+    }
+
+    /* Tombol jadi solid saat di slide tengah */
+    .swiper-slide-active .read-more-btn {
+      background: #2487ce;
+      color: #fff;
+    }
+
+    /* Styling Titik Navigasi */
+    .news-3d-swiper .swiper-pagination-bullet-active {
+      background-color: #2487ce;
+      width: 20px;
+      border-radius: 5px;
+      opacity: 1;
+    }
+  

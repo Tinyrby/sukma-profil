@@ -33,7 +33,7 @@
   <!-- News Momentum Scrolling CSS -->
   <style>
     :root {
-        --primary-color: #2563eb;
+        --primary-color: #5d2f72ff;
         --text-dark: #1f2937;
         --text-light: #6b7280;
         --bg-card: #ffffff;
@@ -304,52 +304,313 @@
     <!-- Berita dan Pengumuman Section dengan Momentum Scrolling -->
     <section id="berita" class="section light-background">
 
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Berita dan Pengumuman Desa Sukma</h2>
-        <p>Informasi terkini seputar Desa Sukma, Gorontalo</p>
-      </div><!-- End Section Title -->
+     <!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview 3D News Slider</title>
+  
+  <!-- 1. Load Bootstrap & Swiper CSS (Hanya untuk Preview) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
-      <!-- Momentum Scrolling News Section -->
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="news-section">
-          <div class="section-header">
-            <h2 class="section-title"></h2>
-            <div class="scroll-controls">
-              <button class="scroll-btn" id="scrollLeft">&lsaquo;</button>
-              <button class="scroll-btn" id="scrollRight">&rsaquo;</button>
+  <!-- 2. CSS Kustom (Ini yang nanti masuk ke main.css kamu) -->
+  <style>
+    /* Styling Dasar Body untuk Preview */
+    body {
+      background-color: #f6fafd;
+      font-family: "Roboto", sans-serif;
+    }
+
+    /* --- MULAI KODE CSS 3D SLIDER --- */
+    .section-title {
+      text-align: center;
+      padding-bottom: 30px;
+      margin-top: 50px;
+    }
+    .section-title h2 {
+      font-size: 32px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #124265;
+    }
+    .section-title p {
+      color: #444;
+    }
+
+    .news-3d-swiper {
+      width: 100%;
+      padding-top: 50px;
+      padding-bottom: 50px;
+    }
+
+    /* Ukuran Slide Desktop */
+    .news-3d-swiper .swiper-slide {
+      background-position: center;
+      background-size: cover;
+      width: 320px; 
+      height: auto;
+    }
+
+    /* Responsif HP */
+    @media (max-width: 576px) {
+      .news-3d-swiper .swiper-slide {
+        width: 280px; 
+      }
+    }
+
+    .news-card-3d {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-image-wrapper {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .news-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    /* Efek Zoom Gambar saat Aktif */
+    .swiper-slide-active .news-image {
+      transform: scale(1.1);
+    }
+
+    .news-category {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #2487ce; /* Warna Aksen */
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .news-content {
+      padding: 25px;
+      text-align: center;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .news-date {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .news-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #124265;
+      margin-bottom: 15px;
+      line-height: 1.4;
+      /* Membatasi 2 baris */
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .news-excerpt {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .read-more-btn {
+      margin-top: auto;
+      padding: 8px 25px;
+      border: 2px solid #2487ce;
+      color: #2487ce;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .read-more-btn:hover {
+      background: #2487ce;
+      color: #fff;
+    }
+
+    /* Tombol jadi solid saat di slide tengah */
+    .swiper-slide-active .read-more-btn {
+      background: #2487ce;
+      color: #fff;
+    }
+
+    /* Styling Titik Navigasi */
+    .news-3d-swiper .swiper-pagination-bullet-active {
+      background-color: #2487ce;
+      width: 20px;
+      border-radius: 5px;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Struktur HTML Section -->
+  <section id="berita" class="section">
+    <div class="container">
+      
+      <div class="section-title">
+        <h2>Berita dan Pengumuman Desa Sukma</h2>
+        <p>Geser untuk melihat efek 3D Coverflow</p>
+      </div>
+
+      <!-- Swiper Container -->
+      <div class="swiper news-3d-swiper">
+        <div class="swiper-wrapper">
+
+          <!-- Slide 1 -->
+          <div class="swiper-slide">
+            <div class="news-card-3d">
+              <div class="news-image-wrapper">
+                <span class="news-category">Pengumuman</span>
+                <!-- Gambar Placeholder -->
+                <img src="https://placehold.co/600x400/2487ce/white?text=Vaksinasi+Booster" alt="Berita 1" class="news-image">
+              </div>
+              <div class="news-content">
+                <div class="news-date">01 Des 2025</div>
+                <h3 class="news-title">Jadwal Pelaksanaan Vaksinasi COVID-19 Dosis Lanjutan</h3>
+                <p class="news-excerpt">Pemerintah Desa Sukma bekerja sama dengan Puskesmas menggelar vaksinasi massal...</p>
+                <a href="#" class="read-more-btn">Baca Selengkapnya</a>
+              </div>
             </div>
           </div>
 
-          <div class="news-scroller" id="newsContainer">
-            @foreach($berita as $item)
-              <a href="{{ route('berita.show', $item->slug) }}"
-                 class="news-card"
-                 onclick="return preventClickDuringDrag(event)">
-
-                <div class="news-image-wrapper">
-                  <span class="news-category">{{ ucfirst($item->kategori) ?? 'Umum' }}</span>
-                  <img src="{{ $item->gambar ? asset('storage/' . $item->gambar) : asset('assets/img/masonry-portfolio/masonry-portfolio-1.jpg') }}"
-                       alt="{{ $item->judul }}"
-                       class="news-image"
-                       loading="lazy">
-                </div>
-
-                <div class="news-content">
-                  <div class="news-date">
-                    {{ \Carbon\Carbon::parse($item->tanggal)->format('d M Y') }}
-                  </div>
-                  <h3 class="news-title">{{ $item->judul }}</h3>
-                  <p class="news-excerpt">
-                    {{ Str::limit($item->deskripsi_singkat, 100) }}
-                  </p>
-                  <div class="read-more">Baca Selengkapnya &rarr;</div>
-                </div>
-              </a>
-            @endforeach
+          <!-- Slide 2 -->
+          <div class="swiper-slide">
+            <div class="news-card-3d">
+              <div class="news-image-wrapper">
+                <span class="news-category" style="background-color: #ffc107; color: #333;">Berita</span>
+                <img src="https://placehold.co/600x400/DFFF8F/333?text=Kerja+Bakti" alt="Berita 2" class="news-image">
+              </div>
+              <div class="news-content">
+                <div class="news-date">28 Nov 2025</div>
+                <h3 class="news-title">Gotong Royong Membersihkan Saluran Irigasi Desa</h3>
+                <p class="news-excerpt">Warga RW 02 antusias mengikuti kegiatan jumat bersih demi mencegah banjir...</p>
+                <a href="#" class="read-more-btn">Baca Selengkapnya</a>
+              </div>
+            </div>
           </div>
+
+          <!-- Slide 3 -->
+          <div class="swiper-slide">
+            <div class="news-card-3d">
+              <div class="news-image-wrapper">
+                <span class="news-category" style="background-color: #198754;">Ekonomi</span>
+                <img src="https://placehold.co/600x400/198754/white?text=Panen+Raya" alt="Berita 3" class="news-image">
+              </div>
+              <div class="news-content">
+                <div class="news-date">25 Nov 2025</div>
+                <h3 class="news-title">Panen Raya Jagung Bersama Kelompok Tani Makmur</h3>
+                <p class="news-excerpt">Hasil panen tahun ini mengalami peningkatan signifikan berkat metode tanam baru...</p>
+                <a href="#" class="read-more-btn">Baca Selengkapnya</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="swiper-slide">
+            <div class="news-card-3d">
+              <div class="news-image-wrapper">
+                <span class="news-category">Pengumuman</span>
+                <img src="https://placehold.co/600x400/dc3545/white?text=Bantuan+Langsung" alt="Berita 4" class="news-image">
+              </div>
+              <div class="news-content">
+                <div class="news-date">20 Nov 2025</div>
+                <h3 class="news-title">Jadwal Penyaluran Bantuan Langsung Tunai (BLT)</h3>
+                <p class="news-excerpt">Penyaluran BLT tahap 4 akan dilaksanakan di Balai Desa pada hari senin...</p>
+                <a href="#" class="read-more-btn">Baca Selengkapnya</a>
+              </div>
+            </div>
+          </div>
+
+           <!-- Slide 5 -->
+           <div class="swiper-slide">
+            <div class="news-card-3d">
+              <div class="news-image-wrapper">
+                <span class="news-category" style="background-color: #6f42c1;">Pendidikan</span>
+                <img src="https://placehold.co/600x400/6f42c1/white?text=Beasiswa+Desa" alt="Berita 5" class="news-image">
+              </div>
+              <div class="news-content">
+                <div class="news-date">15 Nov 2025</div>
+                <h3 class="news-title">Pendaftaran Beasiswa Anak Desa Berprestasi</h3>
+                <p class="news-excerpt">Dibuka kesempatan bagi putra-putri desa yang berprestasi untuk mendapatkan bantuan...</p>
+                <a href="#" class="read-more-btn">Baca Selengkapnya</a>
+              </div>
+            </div>
+          </div>
+
         </div>
+        
+        <!-- Pagination -->
+        <div class="swiper-pagination"></div>
       </div>
+
+    </div>
+  </section>
+
+  <!-- 3. JS & Inisialisasi (Ini yang nanti masuk ke main.js kamu) -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      new Swiper('.news-3d-swiper', {
+        effect: 'coverflow', // Mode 3D
+        grabCursor: true,    // Kursor Tangan
+        centeredSlides: true, // Slide Aktif di Tengah
+        slidesPerView: 'auto', // Lebar ikut CSS
+        loop: true,           // Muter terus
+        speed: 600,
+        
+        // PENGATURAN EFEK 3D
+        coverflowEffect: {
+          rotate: 0,        // Rotasi kartu samping (0 biar tegak)
+          stretch: 0,       // Jarak tarik
+          depth: 150,       // Kedalaman (Makin besar makin mundur kartu sampingnya)
+          modifier: 2,      // Pengali kekuatan efek
+          slideShadows: false, // Bayangan di kartu samping
+        },
+        
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+          dynamicBullets: true, // Titik berubah ukuran sesuai posisi
+        },
+        
+        autoplay: {
+          delay: 3000,
+          disableOnInteraction: false,
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
     </section><!-- /Berita Section -->
 
     <!-- Statistics Section -->
@@ -438,7 +699,6 @@
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Sambutan Kepala Desa</h2>
-        <p>Pesan dari kepala desa untuk seluruh masyarakat</p>
       </div><!-- End Section Title -->
 
       <div class="container">
@@ -477,7 +737,6 @@
       <!-- Section Title -->
       <div class="container section-title text-center" data-aos="fade-up">
   <h2>Profil Singkat Desa</h2>
-  <p>Informasi umum mengenai desa kami</p>
 </div><!-- End Section Title -->
 
 <div class="container d-flex flex-column align-items-center">
@@ -523,7 +782,6 @@
       <!-- Section Title -->
       <div class="container section-title text-center" data-aos="fade-up">
         <h2>Struktur Organisasi Desa Sukma</h2>
-        <p>Tim pemerintahan desa yang siap melayani masyarakat</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -763,7 +1021,7 @@
   .read-more {
     display: inline-flex;
     align-items: center;
-    background: #0d6efd;
+    background: #87569e;
     color: white;
     padding: 8px 16px;
     border-radius: 10px;
@@ -772,7 +1030,7 @@
   }
 
   .read-more:hover {
-    background: #084298;
+    background: #4b016dff;
   }
 
   .read-more i {
@@ -857,7 +1115,6 @@
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Peta Lokasi Desa Sukma</h2>
-        <p>Lokasi geografis Desa Sukma, Gorontalo</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up">

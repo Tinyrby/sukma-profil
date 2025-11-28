@@ -232,7 +232,7 @@ h6 {
 --------------------------------------------------------------*/
 .header {
   color: var(--default-color);
-  background-color: #f1e96e;
+  background-color: #ffffff;
   padding: 20px 0;
   transition: all 0.5s;
   z-index: 997;
@@ -351,10 +351,10 @@ h6 {
   .navmenu .active:focus {
     /* Saya ubah warnanya jadi warna aksen (biru) supaya terbaca jelas di background hijau muda */
     /* Kalau mau tetap putih, ganti var(--accent-color) jadi var(--nav-hover-color) */
-    color: var(--nav-hover-color); 
+    color: #87569e; 
     
     /* Memunculkan garis bawah berwarna biru saat dihover */
-    border-bottom-color: #ffffff;
+    border-bottom-color: #87569e;
   }
 
   /* Dropdown styling (tidak diubah, tetap sama) */
@@ -651,7 +651,7 @@ h6 {
 .footer .copyright {
   padding-top: 25px;
   padding-bottom: 25px;
-  background-color: var(--accent-color);
+  background-color: #87569e;
   color: var(--contrast-color);
 }
 
@@ -713,7 +713,7 @@ h6 {
   right: 15px;
   bottom: 15px;
   z-index: 99999;
-  background-color: #f1e96e;
+  background-color: #87569e;
   width: 40px;
   height: 40px;
   border-radius: 4px;
@@ -819,8 +819,9 @@ section,
 .section-title h2 {
   font-size: 32px;
   font-weight: 700;
-  margin-bottom: 15px;
+  margin-bottom: 0%;
   text-transform: uppercase;
+  
 }
 
 .section-title p {
@@ -1591,7 +1592,7 @@ section,
 }
 
 .pricing ul .na span {
-  text-decoration: line-through;
+  
 }
 
 .pricing .buy-btn {
@@ -2276,20 +2277,10 @@ section,
   color: var(--heading-color);
   font-weight: 700;
   position: relative;
-  padding-bottom: 15px;
+  padding-bottom: 0px;
 }
 
-.section-title h2::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 3px;
-  background: var(--accent-color);
-  border-radius: 2px;
-}
+
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
